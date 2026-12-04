@@ -103,6 +103,7 @@ class ImageScanRequest:
         canary: Canary routing parameter. Defaults to B on the gateway.
         scene: Scene identifier used for label-level config lookup and metrics.
         duration: Video duration in seconds, used for video billing when known.
+        face_type: Upstream face detection mode (ignore, monitor, or upgrade). Omitted when unset.
     """
 
     uri: str = ""
@@ -115,6 +116,7 @@ class ImageScanRequest:
     callback_context: dict[str, Any] | None = None
     canary: str = ""
     scene: str = ""
+    face_type: str | None = None
 
     def raw(self) -> dict[str, Any]:
         body: dict[str, Any] = {
@@ -136,6 +138,8 @@ class ImageScanRequest:
             body["canary"] = self.canary
         if self.scene:
             body["scene"] = self.scene
+        if self.face_type:
+            body["face_type"] = self.face_type
         return body
 
 

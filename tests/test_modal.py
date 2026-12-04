@@ -406,6 +406,7 @@ class ModalServiceTests(unittest.TestCase):
             self.assertEqual(body["uri"], "https://example.com/image.jpg")
             self.assertEqual(body["risk_types"], ["EROTIC", "VIOLENT"])
             self.assertEqual(body["detected_age"], True)
+            self.assertEqual(body["face_type"], "monitor")
             self.assertEqual(body["is_video"], False)
             self.assertEqual(body["callback_url"], "https://example.com/callback")
             self.assertEqual(body["callback_context"], {"trace_id": "trace-scan"})
@@ -430,6 +431,7 @@ class ModalServiceTests(unittest.TestCase):
                     uri="https://example.com/image.jpg",
                     risk_types=[ImageScanRiskTypeErotic, ImageScanRiskTypeViolent],
                     detected_age=True,
+                    face_type="monitor",
                     is_video=False,
                     callback_url="https://example.com/callback",
                     callback_context={"trace_id": "trace-scan"},
@@ -482,6 +484,7 @@ class ModalServiceTests(unittest.TestCase):
             self.assertEqual(request_path(request), "/v1/image/scan")
             body = request_json(request)
             self.assertNotIn("uri", body)
+            self.assertNotIn("face_type", body)
             self.assertEqual(body["img_base64"], "abc123")
             self.assertEqual(body["is_video"], False)
             return json_response(200, {"ok": True, "usage": {"cost": "0.001"}})

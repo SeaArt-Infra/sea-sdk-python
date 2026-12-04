@@ -540,6 +540,7 @@ result = client.modal.scan_image(
 | `callback_context` | `dict` | No | Caller passthrough fields. The server does not parse or modify them and returns them unchanged in the callback. Maximum 16KB |
 | `risk_types` | `list[str]` | No | Risk categories to detect. If omitted, all risk types are detected |
 | `detected_age` | `bool` | No | Whether to perform age detection. Defaults to `False` |
+| `face_type` | `str` | No | Upstream face detection mode: `ignore`, `monitor`, or `upgrade`. Omitted from the request when unset |
 | `canary` | `str` | No | Canary parameter. Defaults to `B` |
 | `scene` | `str` | No | Scene identifier used for label-level config lookup and metrics |
 | `duration` | `float` | No | Video duration in seconds. Recommended for video scans |
